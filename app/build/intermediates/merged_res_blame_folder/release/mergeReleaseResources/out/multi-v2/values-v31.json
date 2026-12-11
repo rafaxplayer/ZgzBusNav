@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.jrs.bcnbusnav.app-mergeReleaseResources-68:/values-v31/values-v31.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\USER\\.gradle\\caches\\9.6.0\\transforms\\49139bb9e17a2012b415b16ac8a3b286\\transformed\\core-splashscreen-1.0.1\\res\\values-v31\\values-v31.xml",
+                    "from": {
+                        "startLines": "2,9",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,473",
+                        "endLines": "8,13",
+                        "endColumns": "12,12",
+                        "endOffsets": "468,697"
+                    }
+                }
+            ]
+        }
+    ]
+}
