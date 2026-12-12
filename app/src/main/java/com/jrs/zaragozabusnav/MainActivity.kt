@@ -44,17 +44,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Help
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.CardMembership
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DirectionsBus
 import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.LocationCity
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Navigation
@@ -69,7 +65,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -141,7 +136,6 @@ import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.google.maps.android.compose.rememberMarkerState
-import com.jrs.zaragozabusnav.BuildConfig
 import com.jrs.zaragozabusnav.data.BillingManager
 import com.jrs.zaragozabusnav.data.GTFSImporter
 import com.jrs.zaragozabusnav.ui.theme.HubGoldGradient
@@ -150,13 +144,12 @@ import com.jrs.zaragozabusnav.ui.BusViewModel
 import com.jrs.zaragozabusnav.ui.NavigationEvent
 import com.jrs.zaragozabusnav.ui.TravelDirection
 import com.jrs.zaragozabusnav.ui.components.BusMapContent
-import com.jrs.zaragozabusnav.ui.components.InfoRow
 import com.jrs.zaragozabusnav.ui.components.InitializationErrorScreen
 import com.jrs.zaragozabusnav.ui.components.LinesPanel
 import com.jrs.zaragozabusnav.ui.components.NoNetworkFirstLaunchScreen
 import com.jrs.zaragozabusnav.ui.components.SettingsPanel
 import com.jrs.zaragozabusnav.ui.components.SplashScreen
-import com.jrs.zaragozabusnav.ui.theme.BCNBusNavTheme
+import com.jrs.zaragozabusnav.ui.theme.ZgzBusNavTheme
 import com.jrs.zaragozabusnav.ui.theme.ZgzAccentAlert
 import com.jrs.zaragozabusnav.utils.AppUtils
 import kotlinx.coroutines.Dispatchers
@@ -175,8 +168,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         MapsInitializer.initialize(applicationContext)
         setContent {
-            BCNBusNavTheme {
-                BCNBusNavApp()
+            ZgzBusNavTheme {
+                ZGZBusNavApp()
             }
         }
     }
@@ -185,7 +178,7 @@ class MainActivity : ComponentActivity() {
 @SuppressLint("MissingPermission")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BCNBusNavApp() {
+fun ZGZBusNavApp() {
     val context = LocalContext.current
     val viewModel: BusViewModel = viewModel()
     val scope = rememberCoroutineScope()
@@ -942,7 +935,7 @@ fun BCNBusNavApp() {
                                             showDirectionDialog.value = false
                                         },
                                         modifier = Modifier.fillMaxWidth()
-                                    ) { Text(stringResource(R.string.both_directions)) }
+                                    ) { Text(stringResource(R.string.all_directions)) }
                                 }
                             },
                             confirmButton = {
@@ -975,6 +968,8 @@ fun BCNBusNavApp() {
                             inboundHeadsign = inboundHeadsign,
                             outboundColor = outboundColor,
                             inboundColor = inboundColor,
+                            outboundPoints = outboundPoints,
+                            inboundPoints = inboundPoints,
                             onStopClick = { stop ->
                                 selectedStopForAction = stop
                             },
@@ -1107,6 +1102,8 @@ fun LineInfoDialog(
     inboundHeadsign: String?,
     outboundColor: Color,
     inboundColor: Color,
+    outboundPoints: List<LatLng>,
+    inboundPoints: List<LatLng>,
     onStopClick: (com.jrs.zaragozabusnav.data.local.StopEntity) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -1130,8 +1127,7 @@ fun LineInfoDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = {},
-        dismissButton = {
+        confirmButton = {
             TextButton(onClick = onDismiss) {
                 Text(
                     stringResource(R.string.close_button),

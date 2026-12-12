@@ -9,12 +9,18 @@ import android.net.NetworkCapabilities
 import android.net.Uri
 import android.util.Log
 import android.widget.Toast
+import androidx.compose.ui.graphics.Color
+
+
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.CameraPositionState
+import com.jrs.zaragozabusnav.data.local.RouteEntity
+import com.jrs.zaragozabusnav.data.local.StopEntity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import java.io.File
 
 object AppUtils {
 
@@ -42,12 +48,12 @@ object AppUtils {
 
     fun openPlayStoreSubscriptions(context: Context) {
         val packageName = context.packageName
-        val sku = "premium_mensual" // Tu ID de producto
+        val sku = "premium_mensual"
         val url =
             "https://play.google.com/store/account/subscriptions?package=$packageName&sku=$sku"
 
-        val intent = android.content.Intent(android.content.Intent.ACTION_VIEW).apply {
-            data = android.net.Uri.parse(url)
+        val intent = Intent(Intent.ACTION_VIEW).apply {
+            data = Uri.parse(url)
             setPackage("com.android.vending")
         }
 
@@ -55,9 +61,9 @@ object AppUtils {
             context.startActivity(intent)
         } catch (e: Exception) {
             context.startActivity(
-                android.content.Intent(
-                    android.content.Intent.ACTION_VIEW,
-                    android.net.Uri.parse(url)
+                Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse(url)
                 )
             )
         }
@@ -68,7 +74,7 @@ object AppUtils {
             action = Intent.ACTION_SEND
             putExtra(
                 Intent.EXTRA_TEXT,
-                "¡Prueba BCN Bus Nav Aplicación para conductores de autobús en Barcelona! https://play.google.com/store/apps/details?id=${context.packageName}"
+                "¡Prueba Zgz Bus Nav! Aplicación de transporte urbano de Zaragoza. https://play.google.com/store/apps/details?id=${context.packageName}"
             )
             type = "text/plain"
         }
@@ -91,6 +97,8 @@ object AppUtils {
             ).show()
         }
     }
+
+
 
     fun formatHeadsign(text: String?): String? {
         if (text == null) return null

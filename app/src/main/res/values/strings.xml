@@ -16,7 +16,7 @@
     <string name="select_line">Seleccionar Línea</string>
     <string name="search_line_placeholder">Buscar línea...</string>
     <string name="no_lines_found">No se encontraron líneas</string>
-    <string name="all_agencies">Todas</string>
+    <string name="all_directions">Todas</string>
     <string name="settings_title">Configuración</string>
     <string name="nav_map_section">Navegación y Mapa</string>
     <string name="stop_sound_label">Sonido de parada</string>
@@ -31,7 +31,6 @@
     <string name="inbound_color_label">Color línea vuelta</string>
     <string name="close_button">Cerrar</string>
     <string name="select_direction_title">Seleccione una dirección</string>
-    <string name="both_directions">Ida y Vuelta</string>
     <string name="outbound">Ida</string>
     <string name="inbound">Vuelta</string>
     <string name="connection_required_title">CONEXIÓN NECESARIA</string>
